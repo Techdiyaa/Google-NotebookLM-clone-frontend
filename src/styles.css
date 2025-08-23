@@ -1,3 +1,5 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
 body {
   margin: 0;
   font-family: 'Roboto', Arial, sans-serif;
@@ -72,7 +74,7 @@ html, body {
 .progress {
   height: 100%;
   background-color: #6f42c1;
-  width: 100%; /* Static 100% as per screenshot */
+  width: 100%;
 }
 
 .split-screen {
@@ -108,7 +110,7 @@ html, body {
   position: relative;
   border-right: 1px solid #e0c3fc;
   overflow: hidden;
-  width: 100%; /* Ensure it takes full width of the container */
+  width: 100%; 
 }
 
 /* PDF panel styles */
@@ -118,7 +120,6 @@ html, body {
   display: flex;
   flex-direction: column;
   overflow: auto;
-  /* ...existing code... */
 }
 
 .chat-container {
@@ -333,13 +334,13 @@ html, body {
   background: #fff;
   border-radius: 16px;
   box-shadow: 0 2px 16px rgba(0,0,0,0.06);
-  padding: 56px 48px 48px 48px; /* Increased padding */
+  padding: 56px 48px 48px 48px; 
   display: flex;
   flex-direction: column;
   align-items: center;
   cursor: pointer;
-  min-width: 420px; /* Increased min-width */
-  max-width: 600px; /* Increased max-width */
+  min-width: 420px; 
+  max-width: 600px;
   transition: box-shadow 0.2s;
 }
 
@@ -616,4 +617,59 @@ pdf-viewer {
 .popup-example-text {
   font-size: 16px;
   color: #6f42c1;
+}
+
+/* Snackbar styles */
+.snackbar-success {
+  background: #fff;
+  color: #22223b;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(111,66,193,0.10);
+  border-left: 8px solid #22c55e;
+  min-width: 340px;
+  max-width: 400px;
+  padding: 18px 24px 18px 20px;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.snackbar-success .snackbar-icon {
+  margin-right: 16px;
+  font-size: 28px;
+  color: #22c55e;
+}
+
+.snackbar-error {
+  background: #fff;
+  color: #22223b;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(111,66,193,0.10);
+  border-left: 8px solid #ef4444;
+  min-width: 340px;
+  max-width: 400px;
+  padding: 18px 24px 18px 20px;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.snackbar-error .snackbar-icon {
+  margin-right: 16px;
+  font-size: 28px;
+  color: #ef4444;
+}
+
+/* Position snackbar at top right */
+.mat-snack-bar-container {
+  top: 32px !important;
+  right: 32px !important;
+  left: auto !important;
+  bottom: auto !important;
+  position: fixed !important;
+  z-index: 9999 !important;
+  box-shadow: none;
+  padding: 0 !important;
 }

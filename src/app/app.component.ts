@@ -1,5 +1,6 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, TemplateRef, ViewChild } from '@angular/core';
 import { HttpClient, HttpEvent, HttpEventType } from '@angular/common/http';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-root',
@@ -17,7 +18,22 @@ export class AppComponent {
   pdfPage: number = 1;
   uploadProgress: number = 0;
 
-  constructor(private http: HttpClient) {}
+  @ViewChild('snackbarTemplate') snackbarTemplate!: TemplateRef<any>;
+  snackbarMessage: string = '';
+  snackbarType: 'success' | 'error' = 'success';
+
+  constructor(private http: HttpClient, private snackBar: MatSnackBar) {}
+
+  showCustomSnackbar(message: string, type: 'success' | 'error') {
+    this.snackbarMessage = message;
+    this.snackbarType = type;
+    this.snackBar.openFromTemplate(this.snackbarTemplate, {
+      duration: 3500,
+      panelClass: [`snackbar-${type}`],
+      horizontalPosition: 'right',
+      verticalPosition: 'top'
+    });
+  }
 
   onFileSelected(event: any) {
     const file = event.target.files[0];
@@ -37,16 +53,16 @@ export class AppComponent {
           this.uploadProgress = Math.round(100 * event.loaded / event.total);
         } else if (event.type === HttpEventType.Response) {
           this.uploadProgress = 100;
-
           this.filename = event.body.filename;
-
           this.docId = event.body.filename;
           this.state = 'ready';
+          this.showCustomSnackbar('PDF uploaded successfully!', 'success');
         }
       }, error => {
         console.error('Upload failed:', error);
         this.state = 'upload';
         this.uploadProgress = 0;
+        this.showCustomSnackbar('Error uploading PDF. Please try again.', 'error');
       });
     }
   }
@@ -88,11 +104,13 @@ export class AppComponent {
         this.filename = event.body.filename;
         this.docId = event.body.filename;
         this.state = 'ready';
+        this.showCustomSnackbar('PDF uploaded successfully!', 'success');
       }
     }, error => {
       console.error('Upload failed:', error);
       this.state = 'upload';
       this.uploadProgress = 0;
+      this.showCustomSnackbar('Error uploading PDF. Please try again.', 'error');
     });
   }
 

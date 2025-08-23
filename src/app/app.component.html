@@ -16,7 +16,8 @@
 <div *ngIf="state === 'upload'" class="upload-bg">
   <div class="upload-card" (click)="fileInput.click()" (dragover)="onDragOver($event)" (drop)="onDrop($event)">
     <div class="upload-icon">
-      <!-- Keep the upload SVG icon, arrow pointing down -->
+
+      
       <svg width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="24" cy="24" r="24" fill="#f3e8ff"/>
         <g transform="rotate(180 24 24)">
@@ -42,3 +43,19 @@
 <div *ngIf="state !== 'upload' && state !== 'loading' && state !== 'ready'">
   <p>Error: Unknown state "{{state}}"</p>
 </div>
+<ng-template #snackbarTemplate>
+  <div [ngClass]="snackbarType === 'success' ? 'snackbar-success' : 'snackbar-error'">
+    <span class="snackbar-icon">
+      <ng-container *ngIf="snackbarType === 'success'">&#10003;</ng-container>
+      <ng-container *ngIf="snackbarType === 'error'">&#10007;</ng-container>
+    </span>
+    <div>
+      <div style="font-weight:700; font-size:18px;">
+        {{ snackbarType === 'success' ? 'Success' : 'Error' }}
+      </div>
+      <div style="font-size:15px;">
+        {{ snackbarMessage }}
+      </div>
+    </div>
+  </div>
+</ng-template>
