@@ -45,7 +45,7 @@ export class AppComponent {
       this.uploadProgress = 0;
       this.pdfSrc = URL.createObjectURL(file); 
 
-      this.http.post('http://127.0.0.1:8000/api/upload/pdf', formData, {
+      this.http.post('https://google-notebooklm-clone-backend-3.onrender.com/api/upload/pdf', formData, {
         reportProgress: true,
         observe: 'events'
       }).subscribe((event: HttpEvent<any>) => {
@@ -93,7 +93,7 @@ export class AppComponent {
 
     this.uploadProgress = 0;
 
-    this.http.post('http://127.0.0.1:8000/api/upload/pdf', formData, {
+    this.http.post('https://google-notebooklm-clone-backend-3.onrender.com/api/upload/pdf', formData, {
       reportProgress: true,
       observe: 'events'
     }).subscribe((event: HttpEvent<any>) => {

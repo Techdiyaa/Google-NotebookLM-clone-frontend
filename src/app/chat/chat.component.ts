@@ -51,7 +51,7 @@ export class ChatComponent implements AfterViewChecked {
       this.messages.push({ text: this.query, isUser: true });
 
       console.log('Sending to API:', {
-        url: `http://127.0.0.1:8000/api/search?doc_id=${this.docId}`,
+        url: `https://google-notebooklm-clone-backend-3.onrender.com/api/search?doc_id=${this.docId}`,
         body: { query: this.query, top_k: 5 }
       });
 
@@ -61,7 +61,7 @@ export class ChatComponent implements AfterViewChecked {
       }, 1000);
 
       const body = { query: this.query, top_k: 5 };
-      this.http.post<any>(`http://127.0.0.1:8000/api/search?doc_id=${this.docId}`, body).subscribe(
+      this.http.post<any>(`https://google-notebooklm-clone-backend-3.onrender.com/api/search?doc_id=${this.docId}`, body).subscribe(
         response => {
           clearTimeout(this.loadingTimeout);
           this.loading = false;
