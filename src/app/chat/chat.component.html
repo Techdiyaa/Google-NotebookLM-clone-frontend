@@ -1,0 +1,87 @@
+<div class="chat-container">
+  <div *ngIf="showPopup" class="popup-top">
+    <div class="popup-top-header">
+      <span class="popup-top-icon">
+        <!-- Purple notes icon SVG -->
+        <svg width="28" height="28" fill="none">
+          <rect x="4" y="4" width="20" height="20" rx="6" fill="#f3e8ff"/>
+          <path d="M10 10h8M10 14h8M10 18h5" stroke="#6f42c1" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="popup-top-title">Your document is ready!</span>
+    </div>
+    <div class="popup-top-desc">You can now ask questions about your document. For example:</div>
+    <ul class="popup-top-examples">
+      <li *ngFor="let question of exampleQuestions" (click)="sendExample(question)">
+        <span class="popup-top-bullet">•</span>
+        <span class="popup-top-example-text">{{question}}</span>
+      </li>
+    </ul>
+    <button class="popup-top-close" (click)="onClosePopup()">×</button>
+  </div>
+
+  <div class="chat-header">
+    <button class="back-btn" (click)="backToUpload()">
+      <!-- Back arrow SVG -->
+      <svg width="28" height="28" fill="none">
+        <path d="M18 6l-8 8 8 8" stroke="#6f42c1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <span class="chat-title">Chat about your document</span>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-messages" #chatMessages>
+    <ng-container *ngFor="let msg of messages">
+      <div *ngIf="msg.isUser" class="user-row">
+        <div class="user-bubble-with-icon">
+          <span class="user-icon">
+            <!-- User icon SVG -->
+            <svg width="24" height="24" fill="none">
+              <circle cx="12" cy="12" r="12" fill="#eaf3fc"/>
+              <path d="M12 13.5c2.5 0 4.5 1 4.5 2.5v1.5h-9v-1.5c0-1.5 2-2.5 4.5-2.5zm0-1.5a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5z" fill="#4285f4"/>
+            </svg>
+          </span>
+          <span class="user-message-text">{{msg.text}}</span>
+        </div>
+      </div>
+      <div *ngIf="!msg.isUser" class="bot-row">
+        <div class="bot-bubble-with-icon" style="position:relative;">
+          <span class="bot-icon">
+            <!-- Robot icon SVG -->
+            <svg width="26" height="26" fill="none">
+              <rect x="2" y="6" width="22" height="14" rx="7" fill="#f3e8ff"/>
+              <rect x="7" y="11" width="3" height="3" rx="1.5" fill="#6f42c1"/>
+              <rect x="16" y="11" width="3" height="3" rx="1.5" fill="#6f42c1"/>
+              <rect x="10" y="3" width="6" height="6" rx="3" fill="#6f42c1"/>
+              <rect x="11" y="4" width="4" height="4" rx="2" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="bot-message-text">{{msg.text}}</span>
+          <button
+            *ngIf="msg.pageNumber"
+            class="citation-page-btn"
+            (click)="onCitationClick(msg.pageNumber)">
+            Page {{ msg.pageNumber }}
+          </button>
+        </div>
+      </div>
+    </ng-container>
+    <!-- Loader spinner when waiting for bot response -->
+    <div *ngIf="loading" class="chat-loader">
+      <span class="loader-spinner"></span>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="input-container">
+    <input [(ngModel)]="query" (keydown.enter)="sendQuery()" placeholder="Ask about the document..." />
+    <button (click)="sendQuery()">
+      <!-- Paper plane icon -->
+      <svg width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 10l16-7-7 16-2.5-6.5L2 10z" fill="#6f42c1"/>
+        <path d="M2 10l16-7-7 16-2.5-6.5L2 10z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</div>

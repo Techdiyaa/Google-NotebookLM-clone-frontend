@@ -1,0 +1,122 @@
+import { Component, HostListener } from '@angular/core';
+import { HttpClient, HttpEvent, HttpEventType } from '@angular/common/http';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  state: 'upload' | 'loading' | 'ready' = 'upload';
+  pdfFile: File | null = null;
+  pdfSrc: string = '';
+
+  docId: string = '';
+  filename: string = '';
+  showPopup: boolean = true;
+  pdfPage: number = 1;
+  uploadProgress: number = 0;
+
+  constructor(private http: HttpClient) {}
+
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      const formData = new FormData();
+      formData.append('file', file);
+
+      this.state = 'loading';
+      this.uploadProgress = 0;
+      this.pdfSrc = URL.createObjectURL(file); 
+
+      this.http.post('http://127.0.0.1:8000/api/upload/pdf', formData, {
+        reportProgress: true,
+        observe: 'events'
+      }).subscribe((event: HttpEvent<any>) => {
+        if (event.type === HttpEventType.UploadProgress && event.total) {
+          this.uploadProgress = Math.round(100 * event.loaded / event.total);
+        } else if (event.type === HttpEventType.Response) {
+          this.uploadProgress = 100;
+
+          this.filename = event.body.filename;
+
+          this.docId = event.body.filename;
+          this.state = 'ready';
+        }
+      }, error => {
+        console.error('Upload failed:', error);
+        this.state = 'upload';
+        this.uploadProgress = 0;
+      });
+    }
+  }
+
+  @HostListener('dragover', ['$event'])
+  onDragOver(event: DragEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  @HostListener('drop', ['$event'])
+  onDrop(event: DragEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+    const file = event.dataTransfer?.files[0];
+    if (file && file.type === 'application/pdf') {
+      this.uploadFile(file);
+    }
+  }
+
+  uploadFile(file: File) {
+    this.state = 'loading';
+    this.pdfFile = file;
+    this.pdfSrc = URL.createObjectURL(file);
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    this.uploadProgress = 0;
+
+    this.http.post('http://127.0.0.1:8000/api/upload/pdf', formData, {
+      reportProgress: true,
+      observe: 'events'
+    }).subscribe((event: HttpEvent<any>) => {
+      if (event.type === HttpEventType.UploadProgress && event.total) {
+        this.uploadProgress = Math.round(100 * event.loaded / event.total);
+      } else if (event.type === HttpEventType.Response) {
+        this.uploadProgress = 100;
+        this.filename = event.body.filename;
+        this.docId = event.body.filename;
+        this.state = 'ready';
+      }
+    }, error => {
+      console.error('Upload failed:', error);
+      this.state = 'upload';
+      this.uploadProgress = 0;
+    });
+  }
+
+  closePopup() {
+    this.showPopup = false;
+  }
+
+  resetToUpload() {
+    this.state = 'upload';
+    this.pdfFile = null;
+    this.pdfSrc = '';
+    this.docId = '';
+    this.filename = '';
+    this.showPopup = true;
+  }
+
+  onGoToPage(page: number) {
+      if (this.pdfPage === page) {
+      this.pdfPage = page === 1 ? 2 : 1;
+      setTimeout(() => {
+        this.pdfPage = page;
+      }, 0);
+    } else {
+      this.pdfPage = page;
+    }
+  }
+}

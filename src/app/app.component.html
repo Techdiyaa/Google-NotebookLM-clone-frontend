@@ -1,0 +1,44 @@
+<div *ngIf="state === 'ready'" class="split-screen">
+  <div class="left">
+    <app-chat
+      [docId]="docId"
+      [showPopup]="showPopup"
+      (closePopup)="closePopup()"
+      (startChat)="closePopup()"
+      (back)="resetToUpload()"
+      (goToPage)="onGoToPage($event)"
+    ></app-chat>
+  </div>
+  <div class="right">
+    <app-pdf-viewer [pdfSrc]="pdfSrc" [page]="pdfPage" [renderText]="true"></app-pdf-viewer>
+  </div>
+</div>
+<div *ngIf="state === 'upload'" class="upload-bg">
+  <div class="upload-card" (click)="fileInput.click()" (dragover)="onDragOver($event)" (drop)="onDrop($event)">
+    <div class="upload-icon">
+      <!-- Keep the upload SVG icon, arrow pointing down -->
+      <svg width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="24" fill="#f3e8ff"/>
+        <g transform="rotate(180 24 24)">
+          <path d="M24 14v14m0 0l-6-6m6 6l6-6" stroke="#6f42c1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="upload-title">Upload PDF to start chatting</div>
+    <div class="upload-desc">Click or drag and drop your file here</div>
+    <input type="file" accept=".pdf" #fileInput (change)="onFileSelected($event)" style="display: none;">
+  </div>
+</div>
+<div *ngIf="state === 'loading'" class="loader-bg">
+  <div class="loader-row">
+    <span class="loader-spinner"></span>
+    <span class="loader-label">Uploading PDF</span>
+    <span class="loader-percent">{{uploadProgress}}%</span>
+  </div>
+  <div class="loader-progress-bar">
+    <div class="loader-progress" [style.width.%]="uploadProgress"></div>
+  </div>
+</div>
+<div *ngIf="state !== 'upload' && state !== 'loading' && state !== 'ready'">
+  <p>Error: Unknown state "{{state}}"</p>
+</div>

@@ -1,0 +1,10 @@
+<pdf-viewer 
+    *ngIf="pdfSrc"
+    [src]="pdfSrc" 
+    [page]="page" 
+    [render-text]="renderText"
+    style="display: block; width: 100%; height: 100vh;">
+</pdf-viewer>
+<div *ngIf="!pdfSrc">
+  <p style="color:red;">No PDF loaded.</p>
+</div>
